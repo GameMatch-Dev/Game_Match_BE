@@ -59,7 +59,8 @@ public class MatchRequestPersistenceAdapter implements LoadMatchRequestTargetPor
             entity = matchRequestJpaRepository.findById(request.id()).orElseThrow();
             int updatedRows = matchRequestJpaRepository.reactivateIfInactive(
                     request.id(), request.matchId(), request.gameUserId(), MatchRequestState.PENDING,
-                    request.comment(), List.of(MatchRequestState.CANCELLED, MatchRequestState.REJECTED));
+                    request.comment(), MatchRequestJpaEntity.currentUtcTime(),
+                    List.of(MatchRequestState.CANCELLED, MatchRequestState.REJECTED));
             if (updatedRows == 0) {
                 throw new MatchRequestAlreadyActiveException();
             }
