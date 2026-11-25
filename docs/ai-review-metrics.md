@@ -178,3 +178,26 @@ context/test template and tool denial. No product-source re-review was run.
 H2 evidence includes independent commit/rollback2 and actual HTTP concurrency3. MySQL runtime,
 FIFO and performance comparison remain unverified. Full finding decisions and limits are in
 [approval API end review](match-request-approval-api-end-review.md).
+
+## 2026-11-25 Hosted list product baseline
+
+User authorized AI direct writing for this named measurement stage within the initial-code flow:
+test-only instrumentation, executed baseline, regression, separate review, file-sized commits and
+local roadmap update. Production sources and dependencies were unchanged. Analyst, implementer,
+test engineer and independent reviewer were separate agents; no Claude call was made in this stage.
+
+- Account Codex weekly remaining at implementer dispatch: 89%; reviewer continuation 87%;
+  test engineer continuation 86%. Claude weekly quota UNAVAILABLE. No reset invoked.
+- Target GREEN: one test, 29s. Actual loopback TCP 175 requests, 150 measured samples.
+  SQL counts size1/size20/beyond/empty/missing: 6/6/5/4/1, all SELECT.
+- First execution failed in fixture generated-key handling, corrected to request only ID.
+  This was measurement setup failure, not a product TDD RED.
+- Separate review found two P2 measurement defects: SQL normalization included in JDBC timing,
+  and nonmonotonic fixture times inconsistent with reversed-ID expectations. Both corrected
+  and independently confirmed; no remaining actionable finding in the three test files.
+- Full regression: 494 tests / 47 suites; failures/errors/skips 0, exit0, Gradle 1m6s.
+- Raw first-success summary, CSV, H2 plans and source hashes are preserved separately from
+  full-regression remeasurement. Exact agent tokens and Claude usage for this stage UNAVAILABLE.
+
+See [measurement and limits](measurements/hosted-list-baseline.md). H2 serial samples do not establish
+MySQL performance, large-scale load capacity or CTE superiority. Whole-API end review is pending.
