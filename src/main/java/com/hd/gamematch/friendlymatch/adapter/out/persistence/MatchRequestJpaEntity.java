@@ -21,6 +21,9 @@ import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 
 @Entity
 @Getter
@@ -46,6 +49,10 @@ public class MatchRequestJpaEntity {
     @Column(columnDefinition = "TEXT")
     private String comment;
 
+    // 시간대 없는 DB 컬럼에는 UTC를 저장하며 과거의 모르는 시각은 null로 남긴다.
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
     @ElementCollection
     @CollectionTable(name = "match_request_member", joinColumns = @JoinColumn(name = "request_id"))
     @Column(name = "game_user_id", nullable = false)
@@ -65,6 +72,7 @@ public class MatchRequestJpaEntity {
         gameUserId = request.gameUserId();
         state = request.state();
         comment = request.comment();
+        updatedAt = currentUtcTime();
 
         // 관리 중인 컬렉션을 유지하며 이전 팀원과 순서를 교체한다.
         teamMemberIds.clear();
@@ -73,7 +81,15 @@ public class MatchRequestJpaEntity {
 
     // 신청 명단과 소개를 유지하고 처리 상태만 승인으로 바꾼다.
     public void approve() {
-        state = MatchRequestState.APPROVED;
+        if (state != MatchRequestState.APPROVED) {
+            state = MatchRequestState.APPROVED;
+            updatedAt = currentUtcTime();
+        }
+    }
+
+    // DB와 같은 마이크로초 정밀도로 실제 쓰기 시각을 만든다.
+    static LocalDateTime currentUtcTime() {
+        return LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MICROS);
     }
 
     // 저장된 상태와 팀원 순서를 도메인 값으로 복원한다.
