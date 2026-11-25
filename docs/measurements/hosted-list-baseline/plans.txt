@@ -1,0 +1,44 @@
+Actual H2 EXPLAIN only. Does not represent a MySQL execution plan.
+
+select count(*) from friendly_match where host_game_user_id=?
+SELECT
+    COUNT(*)
+FROM "PUBLIC"."FRIENDLY_MATCH"
+    /* PUBLIC.FRIENDLY_MATCH.tableScan */
+WHERE "HOST_GAME_USER_ID" = ?1
+
+select m.id, g.name as game_name, m.match_date, m.match_time, m.sort, m.state, m.capacity, m.comment from friendly_match m join game g on g.id=m.game_id where m.host_game_user_id=? order by m.match_date desc, m.match_time desc, m.id desc limit ? offset ?
+SELECT
+    "M"."ID",
+    "G"."NAME" AS "GAME_NAME",
+    "M"."MATCH_DATE",
+    "M"."MATCH_TIME",
+    "M"."SORT",
+    "M"."STATE",
+    "M"."CAPACITY",
+    "M"."COMMENT"
+FROM "PUBLIC"."FRIENDLY_MATCH" "M"
+    /* PUBLIC.FRIENDLY_MATCH.tableScan */
+    /* WHERE M.HOST_GAME_USER_ID = ?1
+    */
+INNER JOIN "PUBLIC"."GAME" "G"
+    /* PUBLIC.PRIMARY_KEY_2: ID = M.GAME_ID */
+    ON 1=1
+WHERE ("M"."HOST_GAME_USER_ID" = ?1)
+    AND ("G"."ID" = "M"."GAME_ID")
+ORDER BY 3 DESC, 4 DESC, 1 DESC
+OFFSET ?3 ROWS
+FETCH NEXT ?2 ROWS ONLY
+
+select match_id, sum(case when state in ('PENDING','APPROVED') then 1 else 0 end) as active_count, sum(case when state='PENDING' then 1 else 0 end) as pending_count, sum(case when state='APPROVED' then 1 else 0 end) as approved_count, case when count(updated_at)=count(*) then max(updated_at) else null end as latest_at from match_request where match_id in (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) group by match_id
+SELECT
+    "MATCH_ID",
+    SUM(CASE WHEN "STATE" IN('PENDING', 'APPROVED') THEN 1 ELSE 0 END) AS "ACTIVE_COUNT",
+    SUM(CASE WHEN "STATE" = 'PENDING' THEN 1 ELSE 0 END) AS "PENDING_COUNT",
+    SUM(CASE WHEN "STATE" = 'APPROVED' THEN 1 ELSE 0 END) AS "APPROVED_COUNT",
+    CASE WHEN COUNT("UPDATED_AT") = COUNT(*) THEN MAX("UPDATED_AT") ELSE NULL END AS "LATEST_AT"
+FROM "PUBLIC"."MATCH_REQUEST"
+    /* PUBLIC.UK_MATCH_REQUEST_MATCH_ID_GAME_USER_ID_INDEX_6: MATCH_ID IN(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20) */
+WHERE "MATCH_ID" IN(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20)
+GROUP BY "MATCH_ID"
+/* group sorted */
