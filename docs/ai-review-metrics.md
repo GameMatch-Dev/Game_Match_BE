@@ -201,3 +201,5 @@ test engineer and independent reviewer were separate agents; no Claude call was 
 
 See [measurement and limits](measurements/hosted-list-baseline.md). H2 serial samples do not establish
 MySQL performance, large-scale load capacity or CTE superiority. Whole-API end review is pending.
+
+Final account check after this measurement stage: Codex weekly remaining 85%, 5h remaining 3%; Claude weekly UNAVAILABLE. No reset invoked.
