@@ -203,3 +203,24 @@ See [measurement and limits](measurements/hosted-list-baseline.md). H2 serial sa
 MySQL performance, large-scale load capacity or CTE superiority. Whole-API end review is pending.
 
 Final account check after this measurement stage: Codex weekly remaining 85%, 5h remaining 3%; Claude weekly UNAVAILABLE. No reset invoked.
+
+## 2026-11-26 Hosted list API end review attempt
+
+- Source review: base8197657..8401935, 35files. Separate Codex whole-API reviewer found no
+  actionable defect. Existing executed evidence remains494tests/47suites,fail/error/skip0,exit0,66s.
+- Jira hosted/주최 search returned no issue; GitHub branch PR search returned no PR.
+  Notion fetch repeatedly required authentication. Approved local contract remains the review input.
+- Automatic approval initially rejected private-source transmission because current-scope consent
+  was absent. No Claude process ran in that rejection. User then explicitly approved this API's
+  Anthropic transmission; fixed-template repository helper was invoked with no tools/plan/no session.
+- Pre-call quota: Codex weekly remaining84%,5h98%; Claude weekly UNAVAILABLE. No reset invoked.
+- Claude execution failed: exit1,is_error:true,HTTP403,terminal_reason api_error. Organization
+  disabled Claude Code subscription access. Existing API key/auth token/helper unavailable.
+- CLI cost$0;duration2.018s,API0s,wrapper7.7389606s;input/cache creation/cache read/output all0.
+  No valid review or findings, so ACCEPT/REJECT counts are not applicable, not zero-defect evidence.
+- No repeated call, product change, extra test execution, push or merge. Review remains pending
+  authentication repair. Exact Codex review tokens/duration UNAVAILABLE.
+
+See [end-review status and limits](hosted-list-api-end-review.md).
+
+End account check: Codex weekly remaining84%,5h96%;Claude weekly UNAVAILABLE. No reset invoked.
