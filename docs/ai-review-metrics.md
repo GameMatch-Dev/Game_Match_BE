@@ -224,3 +224,11 @@ Final account check after this measurement stage: Codex weekly remaining 85%, 5h
 See [end-review status and limits](hosted-list-api-end-review.md).
 
 End account check: Codex weekly remaining84%,5h96%;Claude weekly UNAVAILABLE. No reset invoked.
+
+### Hosted list authentication retry at user request
+
+2026-11-26T12:57:58Z: same helper and unchanged input, exit1/HTTP403 organization subscription
+access disabled again. No valid review. CLI0.735s/API0s/wrapper3.059599s, cost$0, all tokens0.
+Both actual calls together cost$0; neither counts as a completed review. Before retry Codex weekly
+remaining84%,5h95%;Claude weekly UNAVAILABLE. No reset or authentication configuration change.
+Raw retry result/log/meta are separately preserved in hosted-api-end-review/claude-retry1*.
