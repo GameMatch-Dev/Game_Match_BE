@@ -60,6 +60,14 @@ JSON의 subtype은 success지만 is_error와 terminal_reason 및 403에 따라 �
 결함0건이라는 리뷰 결과로 세지 않는다. 원본은 로컬 hosted-api-end-review 폴더의
 claude-direct.json, claude-direct.log, claude-direct-meta.json에 보존했다.
 
+### 사용자 요청 재시도
+
+2026-11-26T12:57:58Z에 같은 helper와 같은 입력으로 한 번 재시도했다.
+결과는 동일한 조직 구독 접근403, exit1이며 유효 리뷰는 없었다. CLI0.735초,
+wrapper3.059599초, API0초, 비용$0, 모든 토큰0이다. 원본은
+claude-retry1.json, claude-retry1.log, claude-retry1-meta.json으로 별도 보존했다.
+두 호출의 총 보고 비용은 $0이며, 인증이 복구됐다고 판단하지 않는다.
+
 ## 남은 검증 경계
 
 - MySQL 실행과 격리 수준, 실행 계획 및 대용량 성능은 검증하지 않았다.
