@@ -74,9 +74,14 @@ public class MatchRequestJpaEntity {
         comment = request.comment();
         updatedAt = currentUtcTime();
 
+        replaceTeamMembers(request.teamMemberIds());
+    }
+
+    // 조건부 재신청 갱신의 상태와 시각을 유지하고 팀원 목록만 교체한다.
+    public void replaceTeamMembers(List<Long> memberIds) {
         // 관리 중인 컬렉션을 유지하며 이전 팀원과 순서를 교체한다.
         teamMemberIds.clear();
-        teamMemberIds.addAll(request.teamMemberIds());
+        teamMemberIds.addAll(memberIds);
     }
 
     // 신청 명단과 소개를 유지하고 처리 상태만 승인으로 바꾼다.
