@@ -178,3 +178,119 @@ context/test template and tool denial. No product-source re-review was run.
 H2 evidence includes independent commit/rollback2 and actual HTTP concurrency3. MySQL runtime,
 FIFO and performance comparison remain unverified. Full finding decisions and limits are in
 [approval API end review](match-request-approval-api-end-review.md).
+
+## 2026-11-25 Hosted list product baseline
+
+User authorized AI direct writing for this named measurement stage within the initial-code flow:
+test-only instrumentation, executed baseline, regression, separate review, file-sized commits and
+local roadmap update. Production sources and dependencies were unchanged. Analyst, implementer,
+test engineer and independent reviewer were separate agents; no Claude call was made in this stage.
+
+- Account Codex weekly remaining at implementer dispatch: 89%; reviewer continuation 87%;
+  test engineer continuation 86%. Claude weekly quota UNAVAILABLE. No reset invoked.
+- Target GREEN: one test, 29s. Actual loopback TCP 175 requests, 150 measured samples.
+  SQL counts size1/size20/beyond/empty/missing: 6/6/5/4/1, all SELECT.
+- First execution failed in fixture generated-key handling, corrected to request only ID.
+  This was measurement setup failure, not a product TDD RED.
+- Separate review found two P2 measurement defects: SQL normalization included in JDBC timing,
+  and nonmonotonic fixture times inconsistent with reversed-ID expectations. Both corrected
+  and independently confirmed; no remaining actionable finding in the three test files.
+- Full regression: 494 tests / 47 suites; failures/errors/skips 0, exit0, Gradle 1m6s.
+- Raw first-success summary, CSV, H2 plans and source hashes are preserved separately from
+  full-regression remeasurement. Exact agent tokens and Claude usage for this stage UNAVAILABLE.
+
+See [measurement and limits](measurements/hosted-list-baseline.md). H2 serial samples do not establish
+MySQL performance, large-scale load capacity or CTE superiority. Whole-API end review is pending.
+
+Final account check after this measurement stage: Codex weekly remaining 85%, 5h remaining 3%; Claude weekly UNAVAILABLE. No reset invoked.
+
+## 2026-11-26 Hosted list API end review attempt
+
+- Source review: base8197657..8401935, 35files. Separate Codex whole-API reviewer found no
+  actionable defect. Existing executed evidence remains494tests/47suites,fail/error/skip0,exit0,66s.
+- Jira hosted/주최 search returned no issue; GitHub branch PR search returned no PR.
+  Notion fetch repeatedly required authentication. Approved local contract remains the review input.
+- Automatic approval initially rejected private-source transmission because current-scope consent
+  was absent. No Claude process ran in that rejection. User then explicitly approved this API's
+  Anthropic transmission; fixed-template repository helper was invoked with no tools/plan/no session.
+- Pre-call quota: Codex weekly remaining84%,5h98%; Claude weekly UNAVAILABLE. No reset invoked.
+- Claude execution failed: exit1,is_error:true,HTTP403,terminal_reason api_error. Organization
+  disabled Claude Code subscription access. Existing API key/auth token/helper unavailable.
+- CLI cost$0;duration2.018s,API0s,wrapper7.7389606s;input/cache creation/cache read/output all0.
+  No valid review or findings, so ACCEPT/REJECT counts are not applicable, not zero-defect evidence.
+- No repeated call, product change, extra test execution, push or merge. Review remains pending
+  authentication repair. Exact Codex review tokens/duration UNAVAILABLE.
+
+See [end-review status and limits](hosted-list-api-end-review.md).
+
+End account check: Codex weekly remaining84%,5h96%;Claude weekly UNAVAILABLE. No reset invoked.
+
+### Hosted list authentication retry at user request
+
+2026-11-26T12:57:58Z: same helper and unchanged input, exit1/HTTP403 organization subscription
+access disabled again. No valid review. CLI0.735s/API0s/wrapper3.059599s, cost$0, all tokens0.
+Both actual calls together cost$0; neither counts as a completed review. Before retry Codex weekly
+remaining84%,5h95%;Claude weekly UNAVAILABLE. No reset or authentication configuration change.
+Raw retry result/log/meta are separately preserved in hosted-api-end-review/claude-retry1*.
+
+### 2026-12-07 Hosted list authentication retry
+
+User requested retry; source diff8401935..2c38ea1 contains no src changes. Same approved materials
+and repository helper. Pre-call Codex weekly remaining70%,5h97%;Claude weekly UNAVAILABLE.
+Failure changed to OAuth session expired and could not be refreshed, exit1; no valid findings.
+CLI0.609s/API0s/wrapper3.3500355s, cost$0, all tokens0. Prior403 resolution is not established.
+No reset, login change, product edit or test rerun. End quota weekly70%,5h96%.
+Raw evidence preserved under hosted-api-end-review/claude-20261207*.
+
+### 2026-12-07 Hosted list authenticated end review
+
+User resumed after login. Same approved requirement/src diff/context/test evidence; no product or
+test changes since8401935. Existing494tests/47suites/exit0/66s evidence was not rerun today.
+
+| Attempt | Result | CLI seconds | Cost USD | Input/cache creation/cache read/output |
+| --- | --- | --- | --- | --- |
+| Repository helper direct | Format failure: plan narrative, no findings JSON | 190.929 | 0.5445696 | 2/76482/3293/18004 |
+| Same-source schema retry | Valid findings2: Medium1,Low1 | 240.543 | 0.5723060 | 2/74142/0/21779 |
+| Total | One valid review | 431.472 | 1.1168756 | Primary-model tokens above; auxiliary costs included |
+
+Wrapper total435.8049787s. Sonnet5 primary plus Haiku auxiliary costs included in CLI metadata;
+not a separately checked bill. Direct used helper/no tools/plan/no persisted session. Retry retained
+the fixed template and same four inputs, adding static JSON system/schema enforcement with dontAsk,
+no tools/safe mode/no session; helper unchanged. No first-pass narration or Codex reasoning in input.
+
+ACCEPT1: reactivation bulk timestamp is recomputed after refresh and may cause extra scalar UPDATE.
+Codex independent reviewer confirmed path; scoped as P3 improvement, not correctness failure.
+SQL update count has not been reproduced; remediation is pending, not completed or performance-proven.
+REJECT1 as required correction: three profile-check queries already separately documented from
+three listing queries; exists-only design remains an optional future choice, not an N+1 defect.
+No product change or source re-review performed. Both decisions independently checked.
+
+Quota before direct: Codex weekly70%,5h96%;before schema retry69%,5h93%;before disposition agent68%,
+5h86%. Claude weekly UNAVAILABLE throughout. No reset invoked. Exact Codex review tokens/duration
+UNAVAILABLE. Prior authentication failures all cost0 and do not count as completed reviews.
+See [finding evidence and next test](hosted-list-api-end-review.md).
+
+End review-stage quota: Codex weekly remaining68%,5h84%;Claude weekly UNAVAILABLE. No reset invoked.
+
+### 2026-12-07 Hosted list CR-1 remediation
+
+User approved the named RED→minimal fix→regression stage, AI direct-writing exception under the
+existing initial-code flow. Test writer, product implementer, executing test engineer and independent
+reviewer remained separate. No new Claude call: post-fix re-review was optional, not claimed.
+
+- RED: timestamp6cases,2fail(CANCELLED/REJECTED),error/skip0,exit1,Gradle24s.
+  JDBC parent match_request UPDATE expected1/actual2; state/comment/UTC/new roster assertions passed.
+  Initial narrow SQL regex missed bulk alias and falsely passed; corrected optional alias before
+  final RED evidence. Fixture SQL and member-table DML excluded. Raw RED source hash preserved.
+- Product fix2files: separate Entity.replaceTeamMembers, invoke only that after bulk and refresh;
+  keep conditional winner check, UTC scalar value, roster replacement and saveAndFlush.
+- Target GREEN6/6,exit0,27s. Full regression495tests/47suites,fail/error/skip0,exit0,49s.
+  Prior request-race, approval-concurrency and independent rollback checks included.
+- Independent review: no remaining actionable finding. Actual H2 parent UPDATE2→1 reproduced;
+  throughput/lock latency/MySQL performance not measured. Prior first baseline kept unchanged.
+- Quota at writer dispatchweekly68%,5h82%;review continuation67%,77%;product dispatch66%,71%;
+  test engineer65%,64%. Claude weekly UNAVAILABLE. No reset invoked. Exact Codex tokens UNAVAILABLE.
+
+Evidence: local hosted-cr1-red*,hosted-cr1-green*,hosted-cr1-full-regression*; see end-review document.
+
+CR-1 end account quota: Codex weekly remaining63%,5h52%;Claude weekly UNAVAILABLE. No reset invoked.

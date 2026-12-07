@@ -1,0 +1,3 @@
+F4AC2CF3306A4B93687E46958F8EBA1C8C9813B69EDECF629BE020917327F7B6  src\test\java\com\hd\gamematch\support\baseline\JdbcRequestMetrics.java
+DE05FDD75BB05A344192BD7724FBA23E976E48DA3649FFB756FEB5F994D6656D  src\test\java\com\hd\gamematch\support\baseline\HostedBaselineConfiguration.java
+8BC4C69ED0A14A9F0F44362E85BF7913EB06463D61E297C4638D291C6F48B63E  src\test\java\com\hd\gamematch\friendlymatch\adapter\in\web\FriendlyMatchHostedBaselineTest.java

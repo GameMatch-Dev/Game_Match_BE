@@ -1,0 +1,143 @@
+{
+  "measuredAtUtc" : "2026-11-25T15:09:17.865200500Z",
+  "productHead" : "12001ce65665d64827b3977eb5a088a53f74fa9c",
+  "java" : "17.0.8",
+  "os" : "Windows 11 amd64",
+  "database" : "2.4.240",
+  "scope" : "Local H2, loopback TCP HTTP, serial reused client; not MySQL, load or cold-start benchmark",
+  "fixture" : {
+    "requests" : 400,
+    "hostedMatches" : 100,
+    "otherHostMatches" : 1
+  },
+  "warmupsPerScenario" : 5,
+  "samplesPerScenario" : 30,
+  "timingDefinitions" : {
+    "jdbcExecuteNs" : "JDBC execute* duration only; excludes result consumption",
+    "serverNs" : "outer request filter through response serialization, before buffered response copy",
+    "clientNs" : "reused JDK HttpClient send through full response body receipt",
+    "p95" : "nearest-rank: sorted[ceil(0.95*n)-1]"
+  },
+  "scenarios" : {
+    "page-size-1" : {
+      "sqlCounts" : [ 6 ],
+      "sqlMin" : 6,
+      "sqlMax" : 6,
+      "status" : 200,
+      "jdbcExecuteNs" : {
+        "mean" : 466186.6666666667,
+        "n" : 30,
+        "median" : 406150.5,
+        "p95" : 853900
+      },
+      "serverNs" : {
+        "mean" : 7297223.3,
+        "n" : 30,
+        "median" : 6929699.5,
+        "p95" : 11071001
+      },
+      "clientNs" : {
+        "mean" : 1.00434232E7,
+        "n" : 30,
+        "median" : 9456749.5,
+        "p95" : 15220000
+      }
+    },
+    "page-size-20" : {
+      "sqlCounts" : [ 6 ],
+      "sqlMin" : 6,
+      "sqlMax" : 6,
+      "status" : 200,
+      "jdbcExecuteNs" : {
+        "mean" : 344710.36666666664,
+        "n" : 30,
+        "median" : 350300.5,
+        "p95" : 445102
+      },
+      "serverNs" : {
+        "mean" : 6486276.733333333,
+        "n" : 30,
+        "median" : 6125400.0,
+        "p95" : 9003400
+      },
+      "clientNs" : {
+        "mean" : 8821570.0,
+        "n" : 30,
+        "median" : 8697799.5,
+        "p95" : 11549800
+      }
+    },
+    "beyond-page" : {
+      "sqlCounts" : [ 5 ],
+      "sqlMin" : 5,
+      "sqlMax" : 5,
+      "status" : 200,
+      "jdbcExecuteNs" : {
+        "mean" : 196810.0,
+        "n" : 30,
+        "median" : 177000.0,
+        "p95" : 352198
+      },
+      "serverNs" : {
+        "mean" : 4106259.8,
+        "n" : 30,
+        "median" : 4014050.0,
+        "p95" : 4948300
+      },
+      "clientNs" : {
+        "mean" : 5904316.7,
+        "n" : 30,
+        "median" : 5714550.0,
+        "p95" : 7621400
+      }
+    },
+    "empty-host" : {
+      "sqlCounts" : [ 4 ],
+      "sqlMin" : 4,
+      "sqlMax" : 4,
+      "status" : 200,
+      "jdbcExecuteNs" : {
+        "mean" : 137333.13333333333,
+        "n" : 30,
+        "median" : 124850.0,
+        "p95" : 224501
+      },
+      "serverNs" : {
+        "mean" : 4200633.433333334,
+        "n" : 30,
+        "median" : 4126900.0,
+        "p95" : 5330101
+      },
+      "clientNs" : {
+        "mean" : 5929233.333333333,
+        "n" : 30,
+        "median" : 5846500.0,
+        "p95" : 7642500
+      }
+    },
+    "missing-host" : {
+      "sqlCounts" : [ 1 ],
+      "sqlMin" : 1,
+      "sqlMax" : 1,
+      "status" : 404,
+      "jdbcExecuteNs" : {
+        "mean" : 83816.73333333334,
+        "n" : 30,
+        "median" : 87800.5,
+        "p95" : 122100
+      },
+      "serverNs" : {
+        "mean" : 2986843.2333333334,
+        "n" : 30,
+        "median" : 2813999.5,
+        "p95" : 4152400
+      },
+      "clientNs" : {
+        "mean" : 4583996.666666667,
+        "n" : 30,
+        "median" : 4447050.0,
+        "p95" : 6255501
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.List;
+import java.time.LocalDateTime;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.Lock;
 
@@ -34,7 +35,7 @@ public interface MatchRequestJpaRepository extends JpaRepository<MatchRequestJpa
     @Modifying(flushAutomatically = true)
     @Query("""
             update MatchRequestJpaEntity request
-               set request.state = :pendingState, request.comment = :comment
+               set request.state = :pendingState, request.comment = :comment, request.updatedAt = :updatedAt
              where request.id = :id
                and request.matchId = :matchId
                and request.gameUserId = :gameUserId
@@ -45,5 +46,6 @@ public interface MatchRequestJpaRepository extends JpaRepository<MatchRequestJpa
                              @Param("gameUserId") Long gameUserId,
                              @Param("pendingState") MatchRequestState pendingState,
                              @Param("comment") String comment,
+                             @Param("updatedAt") LocalDateTime updatedAt,
                              @Param("inactiveStates") Collection<MatchRequestState> inactiveStates);
 }
