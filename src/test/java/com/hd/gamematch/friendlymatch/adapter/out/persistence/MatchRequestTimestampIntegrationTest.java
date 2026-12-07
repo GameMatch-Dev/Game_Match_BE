@@ -12,21 +12,28 @@ import com.hd.gamematch.game.domain.Game;
 import com.hd.gamematch.gameuser.adapter.out.persistence.GameUserJpaEntity;
 import com.hd.gamematch.gameuser.adapter.out.persistence.GameUserJpaRepository;
 import com.hd.gamematch.gameuser.domain.GameUserProfile;
+import com.hd.gamematch.support.baseline.HostedBaselineConfiguration;
+import com.hd.gamematch.support.baseline.JdbcRequestMetrics;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.*;
 import java.util.List;
+import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 // 실제 쓰기 경로의 시각 기록을 검증한다. 독립 커밋이나 시간별 성능 측정은 이 테스트의 범위가 아니다.
 @SpringBootTest
+@Import(HostedBaselineConfiguration.class)
 @Transactional
 class MatchRequestTimestampIntegrationTest {
     private static final LocalDateTime OLD = LocalDateTime.of(2020, 1, 1, 0, 0);
@@ -39,6 +46,7 @@ class MatchRequestTimestampIntegrationTest {
     @Autowired ApproveMatchRequestUseCase approve;
     @Autowired EntityManager entityManager;
     @Autowired JdbcTemplate jdbc;
+    @Autowired JdbcRequestMetrics metrics;
     private Long matchId;
     private Long requesterId;
     private Long hostUserId;
@@ -68,14 +76,49 @@ class MatchRequestTimestampIntegrationTest {
         assertRecent(id, before);
     }
 
-    // 조건부 bulk 갱신을 사용하는 재신청도 과거 시각을 그대로 두지 않는다.
-    @Test
-    void 재신청은_소개와_명단을_바꿀_때_시각도_갱신한다() {
-        Long id = storedRequest(MatchRequestState.CANCELLED, OLD);
+    // 재신청은 소개와 명단 및 UTC 시각을 바꾸되 부모 신청 행은 한 번만 갱신한다.
+    @ParameterizedTest
+    @EnumSource(value = MatchRequestState.class, names = {"CANCELLED", "REJECTED"})
+    void 재신청은_소개와_명단과_시각을_부모_UPDATE_한_번으로_갱신한다(MatchRequestState state) {
+        Long gameId = matches.findById(matchId).orElseThrow().getGameId();
+        Long oldMember = profiles.saveAndFlush(GameUserJpaEntity.of(
+                users.saveAndFlush(UserJpaEntity.create()).getId(), gameId, "oldMember")).getId();
+        Long newMember = profiles.saveAndFlush(GameUserJpaEntity.of(
+                users.saveAndFlush(UserJpaEntity.create()).getId(), gameId, "newMember")).getId();
+        Long id = requests.saveAndFlush(MatchRequestJpaEntity.from(new MatchRequest(
+                null, matchId, requesterId, List.of(oldMember), "old comment", state))).getId();
+        jdbc.update("update match_request set updated_at=? where id=?", OLD, id);
+        // 준비 SQL과 영속성 컨텍스트의 영향을 제외한 뒤 실제 저장 SQL만 수집한다.
+        flushAndClear();
         Instant before = Instant.now().minusSeconds(1);
-        saveRequest.save(request(id, MatchRequestState.PENDING));
+        String measurementId = "reactivate-" + state;
+        metrics.begin();
+        try {
+            saveRequest.save(new MatchRequest(id, matchId, requesterId,
+                    List.of(newMember), "new comment", MatchRequestState.PENDING));
+            entityManager.flush();
+        } finally {
+            metrics.finish(measurementId, 0L);
+            metrics.clear();
+        }
+        JdbcRequestMetrics.RequestMetrics measured = metrics.take(measurementId);
+
+        // 측정 종료 후 DB를 다시 읽어 기존 팀원의 제거와 새 신청 내용의 보존을 확인한다.
         assertRecent(id, before);
-        assertThat(requests.findById(id).orElseThrow().getState()).isEqualTo(MatchRequestState.PENDING);
+        MatchRequestJpaEntity saved = requests.findById(id).orElseThrow();
+        assertThat(saved.getState()).isEqualTo(MatchRequestState.PENDING);
+        assertThat(saved.getComment()).isEqualTo("new comment");
+        assertThat(saved.getTeamMemberIds()).containsExactly(newMember);
+        assertThat(saved.getMatchId()).isEqualTo(matchId);
+        assertThat(saved.getGameUserId()).isEqualTo(requesterId);
+
+        // 팀원 테이블의 변경은 제외하고 실제 부모 테이블 UPDATE 실행 횟수만 센다.
+        List<String> parentUpdates = measured.sql().stream()
+                .map(JdbcRequestMetrics.SqlExecution::template)
+                .filter(sql -> sql.toLowerCase(Locale.ROOT)
+                        .matches("^update\\s+match_request(?:\\s+\\w+)?\\s+set\\s+.*"))
+                .toList();
+        assertThat(parentUpdates).as("재신청의 match_request UPDATE SQL: %s", parentUpdates).hasSize(1);
     }
 
     // 최초 승인 상태 전이는 기존 신청 시각을 실제 승인 시각으로 바꾼다.
