@@ -271,3 +271,26 @@ UNAVAILABLE. Prior authentication failures all cost0 and do not count as complet
 See [finding evidence and next test](hosted-list-api-end-review.md).
 
 End review-stage quota: Codex weekly remaining68%,5h84%;Claude weekly UNAVAILABLE. No reset invoked.
+
+### 2026-12-07 Hosted list CR-1 remediation
+
+User approved the named RED→minimal fix→regression stage, AI direct-writing exception under the
+existing initial-code flow. Test writer, product implementer, executing test engineer and independent
+reviewer remained separate. No new Claude call: post-fix re-review was optional, not claimed.
+
+- RED: timestamp6cases,2fail(CANCELLED/REJECTED),error/skip0,exit1,Gradle24s.
+  JDBC parent match_request UPDATE expected1/actual2; state/comment/UTC/new roster assertions passed.
+  Initial narrow SQL regex missed bulk alias and falsely passed; corrected optional alias before
+  final RED evidence. Fixture SQL and member-table DML excluded. Raw RED source hash preserved.
+- Product fix2files: separate Entity.replaceTeamMembers, invoke only that after bulk and refresh;
+  keep conditional winner check, UTC scalar value, roster replacement and saveAndFlush.
+- Target GREEN6/6,exit0,27s. Full regression495tests/47suites,fail/error/skip0,exit0,49s.
+  Prior request-race, approval-concurrency and independent rollback checks included.
+- Independent review: no remaining actionable finding. Actual H2 parent UPDATE2→1 reproduced;
+  throughput/lock latency/MySQL performance not measured. Prior first baseline kept unchanged.
+- Quota at writer dispatchweekly68%,5h82%;review continuation67%,77%;product dispatch66%,71%;
+  test engineer65%,64%. Claude weekly UNAVAILABLE. No reset invoked. Exact Codex tokens UNAVAILABLE.
+
+Evidence: local hosted-cr1-red*,hosted-cr1-green*,hosted-cr1-full-regression*; see end-review document.
+
+CR-1 end account quota: Codex weekly remaining63%,5h52%;Claude weekly UNAVAILABLE. No reset invoked.
