@@ -232,3 +232,12 @@ access disabled again. No valid review. CLI0.735s/API0s/wrapper3.059599s, cost$0
 Both actual calls together cost$0; neither counts as a completed review. Before retry Codex weekly
 remaining84%,5h95%;Claude weekly UNAVAILABLE. No reset or authentication configuration change.
 Raw retry result/log/meta are separately preserved in hosted-api-end-review/claude-retry1*.
+
+### 2026-12-07 Hosted list authentication retry
+
+User requested retry; source diff8401935..2c38ea1 contains no src changes. Same approved materials
+and repository helper. Pre-call Codex weekly remaining70%,5h97%;Claude weekly UNAVAILABLE.
+Failure changed to OAuth session expired and could not be refreshed, exit1; no valid findings.
+CLI0.609s/API0s/wrapper3.3500355s, cost$0, all tokens0. Prior403 resolution is not established.
+No reset, login change, product edit or test rerun. End quota weekly70%,5h96%.
+Raw evidence preserved under hosted-api-end-review/claude-20261207*.
