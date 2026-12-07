@@ -68,6 +68,19 @@ wrapper3.059599초, API0초, 비용$0, 모든 토큰0이다. 원본은
 claude-retry1.json, claude-retry1.log, claude-retry1-meta.json으로 별도 보존했다.
 두 호출의 총 보고 비용은 $0이며, 인증이 복구됐다고 판단하지 않는다.
 
+### 2026-12-07 재시도
+
+사용자의 재시도 지시로 동일 자료와 helper를 실행했다. 현재 HEAD2c38ea1과 리뷰 기준
+8401935 사이 src 변경이 없음을 확인했다. 이번에는 이전403이 아닌 다음 오류로 종료했다.
+
+> Failed to authenticate: OAuth session expired and could not be refreshed
+
+exit1, CLI0.609초, wrapper3.3500355초, API0초, 비용$0, 모든 토큰0이다.
+유효 리뷰는 없으며 이전 조직 접근 제한이 해결됐다고 단정할 수 없다. auth status의
+loggedIn:true 및 pro 표시는 인증 갱신 성공이나 결제 확인의 근거로 사용하지 않는다.
+로컬 `claude auth login`으로 재로그인한 뒤 재개해야 한다. 인증 설정은 변경하지 않았다.
+원본은 claude-20261207.json/log 및 claude-20261207-meta.json으로 보존했다.
+
 ## 남은 검증 경계
 
 - MySQL 실행과 격리 수준, 실행 계획 및 대용량 성능은 검증하지 않았다.
