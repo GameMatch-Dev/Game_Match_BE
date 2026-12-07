@@ -109,7 +109,7 @@ input/cache 생성/cache 읽기/output은 2/76482/3293/18004 tokens, 두 번째�
 
 | ID | Claude 등급 | Codex 판정 | 상태 |
 | --- | --- | --- | --- |
-| CR-1 | Medium | ACCEPT, P3 추가 쓰기 개선 후보로 범위 조정 | 재현 테스트와 수정은 다음 단계 |
+| CR-1 | Medium | ACCEPT, P3 추가 쓰기 개선으로 범위 조정 | H2 재현과 최소 수정 및 전체 회귀 완료 |
 | CR-2 | Low | REJECT, 이번 필수 수정 아님 | 기존 측정 분리 기록 확인 |
 
 CR-1: MatchRequestPersistenceAdapter.java:60~69에서 bulk 재신청이 updated_at=t1을 기록하고
@@ -131,13 +131,45 @@ CR-2: 프로필 확인에 game/user 조회까지3회가 드는 것은 사실이�
 기존 연결 데이터 검증을 바꾸는 별도 선택이다. 이미 충족한 보고서 구분 제안을 새 결함이나
 필수 수정으로 세지 않는다. 최종 두 판정도 구현과 분리된 Codex 리뷰어에게 확인했다.
 
+### CR-1 후속 재현과 최소 수정 (2026-12-07)
+
+사용자가 안내한 RED→최소 수정→회귀 흐름의 진행을 승인했다. 기존 initial-code 흐름에서
+이번 명명된 CR-1 보완의 테스트와 최소 제품 코드는 AI가 직접 작성하는 예외로 진행했다.
+테스트 작성, 제품 구현, 실제 회귀 실행과 독립 검토 담당을 분리했다.
+
+MatchRequestTimestampIntegrationTest의 재신청 사례를 CANCELLED/REJECTED로 확장했다.
+기존 JDBC 계측을 재사용해 준비 SQL을 제외하고 실제 부모 match_request UPDATE만 셌다.
+팀원 테이블 변경은 제외하고, 새 소개·명단 교체·PENDING·UTC 시각과 식별자 보존은
+UPDATE 수 검사 전에 확인했다. 초기 정규식이 Hibernate bulk 별칭을 놓쳐 잘못 GREEN이
+됐으므로 선택적 별칭을 허용한 뒤 재실행했다. 최종 RED만 재현 증거로 사용한다.
+
+- 명령: `gradlew.bat test --tests '*MatchRequestTimestampIntegrationTest' --console=plain`
+- 최종 RED: 6건 중2건 실패, 오류/건너뜀0, exit1, Gradle24초.
+- 두 상태 모두 `Expected size: 1 but was: 2`. 조건부 bulk UPDATE 뒤 scalar UPDATE가 실행됐다.
+- 명단·소개·UTC 등 앞선 저장 결과 검증은 모두 통과했다.
+
+제품 수정은 두 파일이다. MatchRequestJpaEntity에 replaceTeamMembers()를 분리하고,
+MatchRequestPersistenceAdapter는 bulk 갱신→refresh 후 이 메서드로 팀원만 교체한다.
+bulk에서 저장한 상태·소개·시각을 다시 변경하지 않는다. 조건부 갱신과 refresh 및
+saveAndFlush는 유지해 기존 경합 방어와 팀원 변경 반영을 보존한다.
+
+대상 GREEN은6건 모두 통과, 오류/건너뜀0, exit0, Gradle27초다. 두 재신청 사례의
+부모 UPDATE1회를 확인했다. 이는 H2의 해당 경로에서 관측한 횟수 감소이며 처리량이나
+잠금 지연 개선치를 측정한 결과는 아니다. RED 소스 해시 및 XML/로그와 GREEN XML/로그는
+로컬 hosted-cr1-red* 및 hosted-cr1-green*로 보존했다.
+
+별도 테스트 담당의 전체 회귀는47개 suite,495건, 실패/오류/건너뜀0, exit0, Gradle49초다.
+기존 재신청 경합과 승인 동시성 및 독립 롤백도 포함한다. 이전494건에서 재신청 상태
+매개변수 사례가 하나 늘었다. 구현과 분리된 독립 검토는 추가 수정 필요 결함이 없었다.
+Claude 수정 후 재리뷰는 선택 사항으로 이번에는 실행하지 않았으며, 원래 지적 발견과
+비용은 유지하고 수정 확인은 실행 테스트와 독립 Codex 검토의 증거로 구분했다.
+
 ## 남은 검증 경계
 
 - MySQL 실행과 격리 수준, 실행 계획 및 대용량 성능은 검증하지 않았다.
 - 비정상 데이터에서 연결 게임 행이 없으면 count와 INNER JOIN 목록이 달라질 수 있다.
   이는 정상 데이터 계약 밖의 정합성 경계이며, 현재 결함 재현으로 판정하지 않았다.
 - H2 소규모 직렬 측정은 CTE 우위나 부하 한계 및 개선 효과의 근거가 아니다.
-- Claude 읽기 전용 종료 리뷰와 판정은 완료됐다. 채택한 CR-1의 재현과 개선은 미완료이며
-  이를 수정까지 완료한 API라고 표시하지 않는다.
-- 제품과 테스트 소스는 변경하지 않았고 테스트를 불필요하게 재실행하지 않았다.
-  원격 PR과 CI 및 병합도 이번 기록에 포함하지 않는다.
+- Claude 읽기 전용 종료 리뷰와 판정, 채택한 CR-1의 H2 재현과 개선까지 완료했다.
+  수정 후 Claude가 같은 소스를 다시 검토했다고 표시하지 않는다.
+- 원격 PR과 CI 및 병합은 이번 보완 결과에 포함하지 않는다.
