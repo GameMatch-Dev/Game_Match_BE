@@ -66,7 +66,8 @@ public class MatchRequestPersistenceAdapter implements LoadMatchRequestTargetPor
             }
             // 사전 조회로 남은 이전 상태가 조건부 갱신 결과를 덮어쓰지 않게 복원한다.
             entityManager.refresh(entity);
-            entity.update(request);
+            // 부모 행의 상태와 시각은 이미 갱신했으므로 별도 팀원 목록만 교체한다.
+            entity.replaceTeamMembers(request.teamMemberIds());
         }
 
         try {
