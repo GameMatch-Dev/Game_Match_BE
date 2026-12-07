@@ -241,3 +241,33 @@ Failure changed to OAuth session expired and could not be refreshed, exit1; no v
 CLI0.609s/API0s/wrapper3.3500355s, cost$0, all tokens0. Prior403 resolution is not established.
 No reset, login change, product edit or test rerun. End quota weekly70%,5h96%.
 Raw evidence preserved under hosted-api-end-review/claude-20261207*.
+
+### 2026-12-07 Hosted list authenticated end review
+
+User resumed after login. Same approved requirement/src diff/context/test evidence; no product or
+test changes since8401935. Existing494tests/47suites/exit0/66s evidence was not rerun today.
+
+| Attempt | Result | CLI seconds | Cost USD | Input/cache creation/cache read/output |
+| --- | --- | --- | --- | --- |
+| Repository helper direct | Format failure: plan narrative, no findings JSON | 190.929 | 0.5445696 | 2/76482/3293/18004 |
+| Same-source schema retry | Valid findings2: Medium1,Low1 | 240.543 | 0.5723060 | 2/74142/0/21779 |
+| Total | One valid review | 431.472 | 1.1168756 | Primary-model tokens above; auxiliary costs included |
+
+Wrapper total435.8049787s. Sonnet5 primary plus Haiku auxiliary costs included in CLI metadata;
+not a separately checked bill. Direct used helper/no tools/plan/no persisted session. Retry retained
+the fixed template and same four inputs, adding static JSON system/schema enforcement with dontAsk,
+no tools/safe mode/no session; helper unchanged. No first-pass narration or Codex reasoning in input.
+
+ACCEPT1: reactivation bulk timestamp is recomputed after refresh and may cause extra scalar UPDATE.
+Codex independent reviewer confirmed path; scoped as P3 improvement, not correctness failure.
+SQL update count has not been reproduced; remediation is pending, not completed or performance-proven.
+REJECT1 as required correction: three profile-check queries already separately documented from
+three listing queries; exists-only design remains an optional future choice, not an N+1 defect.
+No product change or source re-review performed. Both decisions independently checked.
+
+Quota before direct: Codex weekly70%,5h96%;before schema retry69%,5h93%;before disposition agent68%,
+5h86%. Claude weekly UNAVAILABLE throughout. No reset invoked. Exact Codex review tokens/duration
+UNAVAILABLE. Prior authentication failures all cost0 and do not count as completed reviews.
+See [finding evidence and next test](hosted-list-api-end-review.md).
+
+End review-stage quota: Codex weekly remaining68%,5h84%;Claude weekly UNAVAILABLE. No reset invoked.
